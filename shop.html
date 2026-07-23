@@ -1,0 +1,162 @@
+<!-- shop.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shop premium cosmetics, Korean beauty products, makeup, and skincare at Class Cosmetic Tirana. Quality products with expert advice.">
+    <title>Shop | Class Cosmetic - Beauty Products Tirana</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon"><i class="fas fa-sparkles"></i></span>
+                <div class="logo-text">
+                    <h1>Class Cosmetic</h1>
+                    <span class="logo-tagline">Beauty & Care</span>
+                </div>
+            </a>
+            
+            <nav class="nav" id="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="shop.html" class="nav-link active">Shop</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="reviews.html" class="nav-link">Reviews</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" placeholder="Search products..." id="searchInput">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <a href="wishlist.html" class="header-action-btn wishlist-btn" title="Wishlist">
+                    <i class="far fa-heart"></i>
+                    <span class="wishlist-count" id="wishlistCount">0</span>
+                </a>
+                <a href="cart.html" class="cart-icon" title="Shopping Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <div class="account-wrapper"><a href="account.html" class="header-action-btn account-btn" id="accountBtn" title="My Account"><i class="far fa-user"></i></a><div class="account-dropdown"><a href="account.html">Login</a><a href="account.html?action=register">Register</a><div class="divider"></div><a href="wishlist.html">Wishlist</a></div></div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Shop All Products</h1>
+                <p>Discover our curated collection of premium beauty products</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="shop-layout">
+                    <aside class="shop-sidebar">
+                        <div class="filter-section">
+                            <h3><i class="fas fa-filter"></i> Categories</h3>
+                            <ul class="filter-list">
+                                <li><a href="?category=all" class="filter-link active" data-category="all">All Products</a></li>
+                                <li><a href="?category=skincare" class="filter-link" data-category="skincare">Skincare</a></li>
+                                <li><a href="?category=makeup" class="filter-link" data-category="makeup">Makeup</a></li>
+                                <li><a href="?category=korean" class="filter-link" data-category="korean">Korean Beauty</a></li>
+                                <li><a href="?category=haircare" class="filter-link" data-category="haircare">Hair Care</a></li>
+                                <li><a href="?category=fragrance" class="filter-link" data-category="fragrance">Fragrance</a></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="filter-section">
+                            <h3>Price Range</h3>
+                            <div class="price-filter">
+                                <input type="range" min="0" max="150" value="150" class="price-range" id="priceRange">
+                                <div class="price-values">
+                                    <span>0 L</span>
+                                    <span id="priceValue">150 L</span>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                    
+                    <div class="shop-main">
+                        <div class="shop-header">
+                            <button class="mobile-filter-btn" id="mobileFilterBtn">
+                                <i class="fas fa-bars"></i>
+                                <span>Show column</span>
+                            </button>
+                            <div class="results-count">
+                                Showing <span id="productCount">0</span> products
+                            </div>
+                            <div class="sort-options">
+                                <label for="sortBy">Sort by:</label>
+                                <select id="sortBy" class="sort-select">
+                                    <option value="featured">Featured</option>
+                                    <option value="price-low">Price: Low to High</option>
+                                    <option value="price-high">Price: High to Low</option>
+                                    <option value="name">Name: A-Z</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="products-grid" id="shopProducts">
+                            <!-- Products loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Class Cosmetic. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+
+    <!-- Mobile Sticky Bottom Menu -->
+    <nav class="mobile-bottom-nav">
+        <div class="mobile-nav-container">
+            <a href="index.html" class="mobile-nav-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="shop.html" class="mobile-nav-item">
+                <i class="fas fa-store"></i>
+                <span>Shop</span>
+            </a>
+            <a href="#" class="mobile-nav-item wishlist-btn">
+                <i class="fas fa-heart"></i>
+                <span>Wishlist</span>
+            </a>
+            <a href="cart.html" class="mobile-nav-item">
+                <i class="fas fa-shopping-bag"></i>
+                <span>Cart</span>
+                <span class="cart-count" style="top: -5px; right: 5px; width: 16px; height: 16px; font-size: 9px;">0</span>
+            </a>
+            <a href="account.html" class="mobile-nav-item account-btn">
+                <i class="fas fa-user"></i>
+                <span>Account</span>
+            </a>
+        </div>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
